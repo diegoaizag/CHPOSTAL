@@ -1,0 +1,16 @@
+﻿@model CHPostal.Models.Client
+@{
+    ViewData["Title"] = "Editar cliente";
+}
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3"><label class="form-label">Nombre</label><input asp-for="Name" class="form-control" /><span class="text-danger" asp-validation-for="Name"></span></div>
+    <div class="mb-3"><label class="form-label">Ciudad</label><input asp-for="City" class="form-control" /><span class="text-danger" asp-validation-for="City"></span></div>
+    <div class="mb-3"><label class="form-label">Motivo</label><input asp-for="Reason" class="form-control" /><span class="text-danger" asp-validation-for="Reason"></span></div>
+    <div class="mb-3"><label class="form-label">Contacto</label><input asp-for="Contact" class="form-control" /><span class="text-danger" asp-validation-for="Contact"></span></div>
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    <a class="btn btn-secondary" asp-action="Index">Volver</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

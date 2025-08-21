@@ -1,0 +1,10 @@
+﻿@model CHPostal.Models.Doll
+@{
+    ViewData["Title"] = "Eliminar Doll";
+}
+<div class="alert alert-warning">¿Seguro que deseas eliminar a <strong>@Model.Name</strong>?</div>
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger" type="submit">Eliminar</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+</form>

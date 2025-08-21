@@ -1,0 +1,43 @@
+﻿@model IEnumerable<CHPostal.Models.ViewModels.DollReportRow>
+@{
+    ViewData["Title"] = "Reporte por Doll";
+}
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <label class="form-label">Desde</label>
+        <input type="date" class="form-control" name="from" value="@ViewBag.From" />
+    </div>
+    <div class="col-auto">
+        <label class="form-label">Hasta</label>
+        <input type="date" class="form-control" name="to" value="@ViewBag.To" />
+    </div>
+    <div class="col-auto align-self-end">
+        <button class="btn btn-primary">Filtrar</button>
+    </div>
+    <div class="col-auto align-self-end">
+        <a class="btn btn-outline-secondary"
+           asp-action="DollsCsv"
+           asp-route-from="@ViewBag.From"
+           asp-route-to="@ViewBag.To">Exportar CSV</a>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Doll</th>
+            <th class="text-end">Cartas enviadas</th>
+            <th class="text-end">Clientes distintos</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Doll</td>
+                <td class="text-end">@r.TotalSent</td>
+                <td class="text-end">@r.DistinctClients</td>
+            </tr>
+        }
+    </tbody>
+</table>
